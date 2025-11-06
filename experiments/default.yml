@@ -1,0 +1,14 @@
+# Default hyperparameters for experiments
+# This is the single source of truth for hyperparameter values
+# Changes to this file don't require code commits - git history stays clean
+
+model:
+  architecture: supernewarchitecture
+  num_layers: 4
+  dropout: 0.5
+
+training:
+  epochs: 100
+  batch_size: 64
+  learning_rate: 0.001
+  optimizer: AdamW

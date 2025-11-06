@@ -1,0 +1,25 @@
+.idea
+.claude
+
+.env
+
+# DVC
+/data
+!/data/**/*.dvc
+!/data/**/.gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
