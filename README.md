@@ -118,4 +118,45 @@ with mlflow.start_run():
 - **Metrics** → METRICS (accuracy, loss, etc.)
 - **Model artifacts** → ARTIFACTS (trained model)
 
+## DVC Data Sharing
+
+### Setup Remote Storage (One Time)
+
+```bash
+# Configure remote (choose one):
+dvc remote add -d myremote s3://bucket/path        # AWS S3
+dvc remote add -d myremote gs://bucket/path        # Google Cloud
+dvc remote add -d myremote /mnt/shared/dvc-storage # Network drive
+
+# Commit config
+git add .dvc/config
+git commit -m "Add DVC remote"
+```
+
+### Share Data with Team
+
+```bash
+# After dvc add
+dvc push              # Upload data to remote storage
+git push              # Share .dvc files with team
+
+# Teammate pulls changes
+git pull              # Get new .dvc files
+dvc pull              # Download actual data from remote
+```
+
+### Switch Between Data Versions
+
+```bash
+# Checkout old experiment branch
+git checkout experiment-v1
+dvc checkout          # Fetches old data version from remote (if not in cache)
+
+# Back to main
+git checkout main
+dvc checkout
+```
+
+**Note:** DVC automatically fetches data from remote when not in local cache.
+
 
